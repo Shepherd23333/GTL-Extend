@@ -15,7 +15,6 @@
     "gtl.SpaceElevatorModuleMachineMixin",
     "gtl.WorkableElectricMultiblockMachineMixin",
     "gtladd.WirelessEnergyNetworkTerminalProviderMixin",
-    "gtmt.WirelessEnergyMonitorMixin",
     "gtmt.WirelessEnergyReceiveCoverMixin"
   ],
   "injectors": {

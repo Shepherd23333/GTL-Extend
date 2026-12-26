@@ -3,5 +3,6 @@
   "config.jade.plugin_gtceu.infinity_dual_hatch": "Infinity Dual Hatch",
   "config.jade.plugin_gtladditions.cloud_binding": "Cloud Binding",
   "config.jade.plugin_gtladditions.biosphere_iii_energy": "Biosphere_III Energy",
-  "config.jade.plugin_gtlcore.batch_processing_provider": "Batch Processing Provider"
+  "config.jade.plugin_gtlcore.batch_processing_provider": "Batch Processing Provider",
+  "config.jade.plugin_gtladditions.concurrent_recipe": "Concurrent Recipe"
 }

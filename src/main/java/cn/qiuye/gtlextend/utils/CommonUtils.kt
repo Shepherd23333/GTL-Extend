@@ -2,11 +2,18 @@ package cn.qiuye.gtlextend.utils
 
 import cn.qiuye.gtlextend.common.record.ParallelData
 
+import org.gtlcore.gtlcore.api.recipe.RecipeExtensionCopier
+
+import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability
 import com.gregtechceu.gtceu.api.recipe.GTRecipe
+import com.gregtechceu.gtceu.api.recipe.content.Content
+import com.gregtechceu.gtceu.api.recipe.content.ContentModifier
 
 import it.unimi.dsi.fastutil.ints.IntList
 import it.unimi.dsi.fastutil.longs.LongList
+import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import it.unimi.dsi.fastutil.objects.ObjectList
+import it.unimi.dsi.fastutil.objects.Reference2ReferenceArrayMap
 
 import kotlin.math.min
 
@@ -15,6 +22,69 @@ object CommonUtils {
     // ===================================================
     // Recipe Calculation
     // ===================================================
+
+    fun copyFixRecipe(origin: GTRecipe, modifier: ContentModifier, fixMultiplier: Int) = RecipeExtensionCopier.copy(
+        origin,
+        GTRecipe(
+            origin.recipeType,
+            origin.id,
+            copyFixContents(origin.inputs, modifier, fixMultiplier),
+            copyFixContents(origin.outputs, modifier, fixMultiplier),
+            copyFixContents(origin.tickInputs, modifier, fixMultiplier),
+            copyFixContents(origin.tickOutputs, modifier, fixMultiplier),
+            Reference2ReferenceArrayMap(origin.inputChanceLogics),
+            Reference2ReferenceArrayMap(origin.outputChanceLogics),
+            Reference2ReferenceArrayMap(origin.tickInputChanceLogics),
+            Reference2ReferenceArrayMap(origin.tickOutputChanceLogics),
+            ObjectArrayList(origin.conditions),
+            ObjectArrayList(origin.ingredientActions),
+            origin.data,
+            origin.duration,
+            origin.isFuel,
+        ),
+    )
+
+    private fun copyFixContents(
+        contents: Map<RecipeCapability<*>, List<Content>>,
+        modifier: ContentModifier,
+        fixMultiplier: Int,
+    ): Map<RecipeCapability<*>, List<Content>> =
+        Reference2ReferenceArrayMap<RecipeCapability<*>, List<Content>>().apply {
+            contents.forEach { (cap, contentList) ->
+                if (contentList.isNotEmpty()) {
+                    put(
+                        cap,
+                        ObjectArrayList(
+                            contentList.map { content ->
+                                copyFixBoost(content, cap, modifier, fixMultiplier)
+                            },
+                        ),
+                    )
+                }
+            }
+        }
+
+    private fun copyFixBoost(
+        content: Content,
+        capability: RecipeCapability<*>,
+        modifier: ContentModifier,
+        fixMultiplier: Int,
+    ): Content {
+        val newContent = if (content.chance != 0) {
+            capability.copyContent(content.content, modifier)
+        } else {
+            capability.copyContent(content.content)
+        }
+
+        return Content(
+            newContent,
+            content.chance,
+            content.maxChance,
+            content.tierChanceBoost / fixMultiplier,
+            content.slotName,
+            content.uiName,
+        )
+    }
 
     @JvmStatic
     fun getParallelData(

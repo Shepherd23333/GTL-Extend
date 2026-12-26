@@ -16,7 +16,9 @@ dependencies {
     modImplementation("com.lowdragmc.ldlib:ldlib-forge-$project.minecraft_version:$project.ldlib_version") { transitive = false }
     modImplementation("com.tterrag.registrate:Registrate:$project.registrate_version")
     modImplementation("dev:gtlcore:$project.gtlcore_version")
-    modImplementation("dev:Stargate Journey-1.20.1-0.6.44")
+    modImplementation("curse.maven:stargate-journey-689083:9764343"){ transitive = false }
+    modRuntimeOnly("curse.maven:fusion-connected-textures-854949:9070201") { transitive = false }
+    modRuntimeOnly("curse.maven:building-gadgets-298187:6850495") { transitive = false }
     modImplementation("curse.maven:oculus-581495:6020952")
     modImplementation("dev:gtladditions:$project.gtladditions_version")
     modImplementation("dev.latvian.mods:rhino-forge:$project.rhino_version")

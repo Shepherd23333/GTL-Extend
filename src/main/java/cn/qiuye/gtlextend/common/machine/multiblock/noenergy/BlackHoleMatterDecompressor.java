@@ -118,23 +118,21 @@ public class BlackHoleMatterDecompressor extends NoEnergyMultiblockMachine imple
         // 使用BigInteger的pow方法计算32的ocTimes次方
         BigInteger powerResult = base.pow(ocTimes);
         // 返回BASE_EU_COST与powerResult的乘积
-        // 为什么要再乘上2^31-2?
-        // return BASE_EU_COST.multiply(powerResult).multiply(BigInteger.valueOf(Integer.MAX_VALUE - 1));
         return BASE_EU_COST.multiply(powerResult);
     }
 
     // 计算实际并行（考虑蓝梦流体加成）
-    private int calculateParallel() {
+    private long calculateParallel() {
         int base = getBaseParallel();
         if (!isInfinityDreamEnabled())
             return base;
 
-        // 每1000B流体翻倍一次，但不超过int最大值
+        // 每1000B流体翻倍一次，但不超过2*int
         long multiplier = eternalbluedream / 1_000_000L;
-        int maxmul = (int) Math.ceil(Math.log(1.0 * Integer.MAX_VALUE / base) / Math.log(2));
+        int maxmul = (int) Math.ceil(Math.log(2.0 * Integer.MAX_VALUE / base) / Math.log(2));
         if (multiplier > maxmul)
-            return Integer.MAX_VALUE;
-        return (int) Math.min(base * (1L << multiplier), Integer.MAX_VALUE);
+            return 2L * Integer.MAX_VALUE;
+        return Math.min(base * (1L << multiplier), 2L * Integer.MAX_VALUE);
     }
 
     // 计算基础并行（电路编号的8次方，0,1号特殊处理）
@@ -249,7 +247,7 @@ public class BlackHoleMatterDecompressor extends NoEnergyMultiblockMachine imple
      * @return .
      */
     @Override
-    public int getMaxParallel() {
+    public long getMaxParallel() {
         return calculateParallel();
     }
 

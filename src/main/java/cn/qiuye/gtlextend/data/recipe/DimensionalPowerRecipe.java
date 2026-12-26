@@ -17,7 +17,7 @@ public class DimensionalPowerRecipe {
         DIMENSIONALPOWER_RECIPES.recipeBuilder(GTL_Extend.id("dimensional_power"))
                 .inputItems(Registries.getItem("avaritia:singularity"))
                 .inputFluids(GTLMaterials.ExcitedDtec.getFluid(1000))
-                .outputItems(Registries.getItem("kubejs:infinity_antimatter_fuel_rod"))
+                .outputItems(Registries.getItem("gtladditions:eternity_dark_matter_fuel_rod"))
                 .outputFluids(GTLMaterials.DimensionallyTranscendentResplendentCatalyst.getFluid(1000))
                 .duration(200)
                 .save(provider);

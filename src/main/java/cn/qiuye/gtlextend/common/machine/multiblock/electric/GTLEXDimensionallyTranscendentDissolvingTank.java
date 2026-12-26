@@ -1,10 +1,10 @@
 package cn.qiuye.gtlextend.common.machine.multiblock.electric;
 
+import cn.qiuye.gtlextend.api.machine.IWirelessThreadModifierParallelMachine;
 import cn.qiuye.gtlextend.config.GTLExtendConfigHolder;
 
 import org.gtlcore.gtlcore.common.machine.trait.MultipleRecipesLogic;
 
-import com.gtladd.gtladditions.api.machine.IWirelessThreadModifierParallelMachine;
 import com.gtladd.gtladditions.api.machine.feature.IThreadModifierPart;
 
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;

@@ -1,7 +1,9 @@
 package cn.qiuye.gtlextend.common.machine.multiblock.noenergy
 
 import cn.qiuye.gtlextend.common.data.GTL_Extend_RecipeTypes
+import cn.qiuye.gtlextend.utils.CommonUtils
 
+import org.gtlcore.gtlcore.api.machine.multiblock.ParallelMachine
 import org.gtlcore.gtlcore.api.recipe.IGTRecipe
 import org.gtlcore.gtlcore.api.recipe.IParallelLogic
 import org.gtlcore.gtlcore.api.recipe.RecipeExtensionCopier
@@ -12,7 +14,7 @@ import com.gtladd.gtladditions.api.machine.trait.IWirelessNetworkEnergyHandler
 import com.gtladd.gtladditions.api.machine.wireless.GTLAddWirelessWorkableElectricMultipleTypeRecipesMachine
 import com.gtladd.gtladditions.api.recipe.ChanceParallelLogic
 import com.gtladd.gtladditions.common.data.ParallelData
-import com.gtladd.gtladditions.utils.RecipeCalculationHelper
+import com.gtladd.gtladditions.utils.recipe.RecipeCalculationHelper
 
 import com.gregtechceu.gtceu.api.GTValues
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability
@@ -20,6 +22,7 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity
 import com.gregtechceu.gtceu.api.machine.trait.MachineTrait
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic
 import com.gregtechceu.gtceu.api.recipe.GTRecipe
+import com.gregtechceu.gtceu.api.recipe.chance.boost.ChanceBoostFunction
 import com.gregtechceu.gtceu.api.recipe.content.Content
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier
 
@@ -76,15 +79,30 @@ open class TimeSpaceBreakerMultipleType(holder: IMachineBlockEntity, vararg args
 
             override fun getMultipleThreads(): Int = Int.MAX_VALUE
 
-            override fun getMaxParallel(recipe: GTRecipe, limit: Long): Long = ChanceParallelLogic.getMaxParallel(
-                getMachine(),
-                recipe,
-                limit,
-                chanceCaches,
-                recipe.type.chanceFunction,
-                IGTRecipe.of(recipe).euTier,
-                getMachine().tier,
-            )
+            override fun getMaxParallel(recipe: GTRecipe, limit: Long): Long {
+                val obj = ChanceParallelLogic
+                val method = obj.javaClass.getDeclaredMethod(
+                    "getMaxParallel",
+                    ParallelMachine::class.java,
+                    GTRecipe::class.java,
+                    Long::class.java,
+                    Map::class.java,
+                    ChanceBoostFunction::class.java,
+                    Int::class.java,
+                    Int::class.java,
+                )
+                method.isAccessible = true
+
+                return method.invoke(
+                    getMachine(),
+                    recipe,
+                    limit,
+                    chanceCaches,
+                    recipe.type.chanceFunction,
+                    IGTRecipe.of(recipe).euTier,
+                    getMachine().tier,
+                )as Long
+            }
 
             override fun calculateParallels(): ParallelData? {
                 val recipes = lookupRecipeIterator()
@@ -105,7 +123,7 @@ open class TimeSpaceBreakerMultipleType(holder: IMachineBlockEntity, vararg args
                     val paralleledRecipe = IParallelLogic.getRecipeOutputChance(
                         machine,
                         RecipeCalculationHelper.multipleRecipe(modified, p) { recipe ->
-                            RecipeCalculationHelper.copyFixRecipe(
+                            CommonUtils.copyFixRecipe(
                                 recipe,
                                 ContentModifier.multiplier(p.toDouble()),
                                 INPUT_CHANCE_RATIO,

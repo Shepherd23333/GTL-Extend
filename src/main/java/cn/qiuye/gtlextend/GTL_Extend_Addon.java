@@ -72,5 +72,7 @@ public class GTL_Extend_Addon implements IGTAddon {
         HorizonMatterDecompression.init(provider);
         DimensionalPowerRecipe.init(provider);
         StableSpacetimeProduction.init(provider);
+        MiscRecipe.init(provider);
+        FragmentRecipe.init(provider);
     }
 }

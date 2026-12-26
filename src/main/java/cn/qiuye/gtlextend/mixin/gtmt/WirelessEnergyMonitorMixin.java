@@ -4,8 +4,6 @@ import cn.qiuye.gtlextend.utils.NumberUtils;
 
 import org.gtlcore.gtlcore.integration.gtmt.NewGTValues;
 
-import com.gtladd.gtladditions.common.data.MachineEnergyData;
-
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -14,16 +12,12 @@ import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 
 import com.hepdd.gtmthings.common.block.machine.electric.WirelessEnergyMonitor;
 import com.hepdd.gtmthings.utils.TeamUtil;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.Style;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -31,15 +25,11 @@ import java.math.RoundingMode;
 import java.util.List;
 import java.util.UUID;
 
-import static com.gtladd.gtladditions.utils.WirelessEnergyManagerData.BIG_MACHINE_DATA;
 import static com.hepdd.gtmthings.api.misc.WirelessEnergyManager.getUserEU;
-import static com.hepdd.gtmthings.utils.TeamUtil.GetName;
 
 @Mixin(value = WirelessEnergyMonitor.class, priority = 9999)
 public abstract class WirelessEnergyMonitorMixin extends MetaMachine {
 
-    @Unique
-    private List<MachineEnergyData> gTLExtend$cachedSortedBigEntries = null;
     @Shadow(remap = false)
     private UUID userid;
     @Shadow(remap = false)
@@ -57,25 +47,6 @@ public abstract class WirelessEnergyMonitorMixin extends MetaMachine {
 
     public WirelessEnergyMonitorMixin(IMachineBlockEntity holder) {
         super(holder);
-    }
-
-    @Unique
-    private List<MachineEnergyData> gTLAdditions$getSortedBigEntries() {
-        if (gTLExtend$cachedSortedBigEntries == null || getOffsetTimer() % 20 == 0) {
-            List<MachineEnergyData> dataList = new ObjectArrayList<>();
-
-            for (var entry : BIG_MACHINE_DATA.asMap().entrySet()) {
-                MetaMachine machine = entry.getKey();
-                var data = entry.getValue();
-                dataList.add(new MachineEnergyData(data.left(), machine, data.right()));
-            }
-
-            dataList.sort(null);
-            gTLExtend$cachedSortedBigEntries = dataList;
-
-            BIG_MACHINE_DATA.invalidateAll();
-        }
-        return gTLExtend$cachedSortedBigEntries;
     }
 
     /**
@@ -113,24 +84,5 @@ public abstract class WirelessEnergyMonitorMixin extends MetaMachine {
 
         textList.add(Component.translatable("gtmthings.machine.wireless_energy_monitor.tooltip.statistics")
                 .append(ComponentPanelWidget.withButton(all ? Component.translatable("gtmthings.machine.wireless_energy_monitor.tooltip.all") : Component.translatable("gtmthings.machine.wireless_energy_monitor.tooltip.team"), "all")));
-
-        for (var entry : gTLAdditions$getSortedBigEntries()) {
-            UUID uuid = entry.userId;
-            if (all || TeamUtil.getTeamUUID(uuid) == TeamUtil.getTeamUUID(this.userid)) {
-                MetaMachine machine = entry.machine;
-                BigInteger eut = entry.euPerTick;
-                long absLongEut = org.gtlcore.gtlcore.utils.NumberUtils.getLongValue(eut.abs());
-                int energyTier = absLongEut == Long.MAX_VALUE ? GTValues.MAX_TRUE : org.gtlcore.gtlcore.utils.NumberUtils.getFakeVoltageTier(absLongEut);
-                String pos = machine.getPos().toShortString();
-                textList.add(Component.translatable(machine.getBlockState().getBlock().getDescriptionId())
-                        .withStyle(Style.EMPTY.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("recipe.condition.dimension.tooltip", machine.getLevel()
-                                .dimension().location()).append(" [").append(pos).append("] ")
-                                .append(Component.translatable("gtmthings.machine.wireless_energy_monitor.tooltip.0", GetName(this.holder.level(), uuid))))))
-                        .append(" ").append(NumberUtils.formatBigIntegerNumberOrSic(eut)).append(" EU/t (")
-                        .append(NewGTValues.VNF[energyTier]).append(")")
-                        .append(ComponentPanelWidget.withButton(Component.literal("[").append(pos)
-                                .append("]"), "none")));
-            }
-        }
     }
 }

@@ -17,6 +17,10 @@ public class GTL_Extend_Item {
 
     public static final ItemEntry<Item> FOREVER;
     public static final ItemEntry<ComponentItem> ADVANCED_DATA_MODULE;
+    public static final ItemEntry<Item> WORLD_FRAGMENTS_CREATIVE_1;
+    public static final ItemEntry<Item> WORLD_FRAGMENTS_CREATIVE_2;
+    public static final ItemEntry<Item> WORLD_FRAGMENTS_CREATIVE_3;
+    public static final ItemEntry<Item> WORLD_FRAGMENTS_CREATIVE_4;
     public static final ItemEntry<Item> ETERNALBLUE_DREAM_ULV_PROCESSOR_MAINFRAME;
     public static final ItemEntry<Item> ETERNALBLUE_DREAM_LV_PROCESSOR_MAINFRAME;
     public static final ItemEntry<Item> ETERNALBLUE_DREAM_MV_PROCESSOR_MAINFRAME;
@@ -57,6 +61,23 @@ public class GTL_Extend_Item {
         ADVANCED_DATA_MODULE = REGISTRATE.item("advanced_data_module", ComponentItem::create)
                 .onRegister(attach(new DataItemBehavior(true)))
                 .onRegister(compassNode(GTCompassSections.COMPONENTS))
+                .register();
+
+        WORLD_FRAGMENTS_CREATIVE_1 = REGISTRATE.item("world_fragments_creative_1", Item::new)
+                .lang("World Fragments Creative 1")
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), GTL_Extend.id("item/world_fragments_creative")))
+                .register();
+        WORLD_FRAGMENTS_CREATIVE_2 = REGISTRATE.item("world_fragments_creative_2", Item::new)
+                .lang("World Fragments Creative 2")
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), GTL_Extend.id("item/world_fragments_creative")))
+                .register();
+        WORLD_FRAGMENTS_CREATIVE_3 = REGISTRATE.item("world_fragments_creative_3", Item::new)
+                .lang("World Fragments Creative 3")
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), GTL_Extend.id("item/world_fragments_creative")))
+                .register();
+        WORLD_FRAGMENTS_CREATIVE_4 = REGISTRATE.item("world_fragments_creative_4", Item::new)
+                .lang("World Fragments Creative 4")
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), GTL_Extend.id("item/world_fragments_creative")))
                 .register();
 
         ETERNALBLUE_DREAM_ULV_PROCESSOR_MAINFRAME = registerMainframe("ulv");

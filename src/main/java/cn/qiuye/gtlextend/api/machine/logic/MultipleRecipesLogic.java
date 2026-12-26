@@ -11,7 +11,7 @@ import org.gtlcore.gtlcore.api.recipe.RecipeResult;
 import org.gtlcore.gtlcore.api.recipe.RecipeRunnerHelper;
 
 import com.gtladd.gtladditions.api.recipe.WirelessGTRecipe;
-import com.gtladd.gtladditions.utils.RecipeCalculationHelper;
+import com.gtladd.gtladditions.utils.recipe.RecipeCalculationHelper;
 
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -78,7 +78,7 @@ public class MultipleRecipesLogic extends RecipeLogic implements ILockRecipe, IR
         final var itemOutputs = new ObjectArrayList<Content>();
         final var fluidOutputs = new ObjectArrayList<Content>();
 
-        long remain = (long) this.parallel.getMaxParallel() * this.parallel.getExtendlThread();
+        long remain = this.parallel.getMaxParallel() * this.parallel.getExtendlThread();
 
         while (remain > 0 && iterator.hasNext()) {
             GTRecipe match = iterator.next();

@@ -1,5 +1,6 @@
 package cn.qiuye.gtlextend.common.machine.multiblock.steam;
 
+import org.gtlcore.gtlcore.api.machine.ISteamMachine;
 import org.gtlcore.gtlcore.common.machine.multiblock.part.LargeSteamHatchPartMachine;
 
 import com.gtladd.gtladditions.common.machine.hatch.HugeSteamHatchPartMachine;
@@ -40,7 +41,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class GeneralPurposeSteamEngine extends WorkableMultiblockMachine implements IFancyUIMachine, IDisplayUIMachine {
+public class GeneralPurposeSteamEngine extends WorkableMultiblockMachine implements IFancyUIMachine, IDisplayUIMachine, ISteamMachine {
 
     protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
             GeneralPurposeSteamEngine.class, WorkableMultiblockMachine.MANAGED_FIELD_HOLDER);
@@ -49,7 +50,7 @@ public class GeneralPurposeSteamEngine extends WorkableMultiblockMachine impleme
 
     public GeneralPurposeSteamEngine(IMachineBlockEntity holder, double CONVERSION_RATE, Object... args) {
         super(holder, args);
-        this.CONVERSION_RATE = CONVERSION_RATE;
+        this.CONVERSION_RATE = 131072.0 / CONVERSION_RATE;
     }
 
     @Override
@@ -68,8 +69,8 @@ public class GeneralPurposeSteamEngine extends WorkableMultiblockMachine impleme
                     if (!capabilitiesProxy.contains(IO.IN, EURecipeCapability.CAP)) {
                         capabilitiesProxy.put(IO.IN, EURecipeCapability.CAP, new ArrayList<>());
                     }
-                    Objects.requireNonNull(capabilitiesProxy.get(IO.IN, EURecipeCapability.CAP))
-                            .add(new SteamEnergyRecipeHandler(tank, Math.pow(4, 100 * CONVERSION_RATE)));
+                    capabilitiesProxy.get(IO.IN, EURecipeCapability.CAP)
+                            .add(new SteamEnergyRecipeHandler(tank, CONVERSION_RATE));
                 }
             }
         }
@@ -143,5 +144,10 @@ public class GeneralPurposeSteamEngine extends WorkableMultiblockMachine impleme
     @Override
     public ManagedFieldHolder getFieldHolder() {
         return MANAGED_FIELD_HOLDER;
+    }
+
+    @Override
+    public double getConversionRate() {
+        return CONVERSION_RATE;
     }
 }

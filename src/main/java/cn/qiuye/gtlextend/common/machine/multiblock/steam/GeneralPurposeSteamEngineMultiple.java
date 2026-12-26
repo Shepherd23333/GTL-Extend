@@ -1,9 +1,11 @@
 package cn.qiuye.gtlextend.common.machine.multiblock.steam;
 
+import org.gtlcore.gtlcore.api.machine.ISteamMachine;
+import org.gtlcore.gtlcore.api.machine.multiblock.ParallelMachine;
 import org.gtlcore.gtlcore.common.machine.multiblock.part.LargeSteamHatchPartMachine;
 import org.gtlcore.gtlcore.common.machine.trait.MultipleRecipesLogic;
 
-import com.gtladd.gtladditions.api.machine.IWirelessThreadModifierParallelMachine;
+import com.gtladd.gtladditions.api.machine.IThreadModifierMachine;
 import com.gtladd.gtladditions.api.machine.feature.IThreadModifierPart;
 import com.gtladd.gtladditions.common.machine.hatch.HugeSteamHatchPartMachine;
 
@@ -42,11 +44,9 @@ import java.util.Objects;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-import static com.gregtechceu.gtceu.api.GTValues.*;
-
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class GeneralPurposeSteamEngineMultiple extends WorkableElectricMultiblockMachine implements IWirelessThreadModifierParallelMachine {
+public class GeneralPurposeSteamEngineMultiple extends WorkableElectricMultiblockMachine implements IThreadModifierMachine, ParallelMachine, ISteamMachine {
 
     protected @Nullable IThreadModifierPart threadPartMachine = null;
 
@@ -57,7 +57,7 @@ public class GeneralPurposeSteamEngineMultiple extends WorkableElectricMultibloc
 
     public GeneralPurposeSteamEngineMultiple(IMachineBlockEntity holder, double CONVERSION_RATE, Object... args) {
         super(holder, args);
-        this.CONVERSION_RATE = CONVERSION_RATE;
+        this.CONVERSION_RATE = 1.0 / CONVERSION_RATE;
     }
 
     @Override
@@ -77,7 +77,7 @@ public class GeneralPurposeSteamEngineMultiple extends WorkableElectricMultibloc
                         capabilitiesProxy.put(IO.IN, EURecipeCapability.CAP, new ArrayList<>());
                     }
                     Objects.requireNonNull(capabilitiesProxy.get(IO.IN, EURecipeCapability.CAP))
-                            .add(new SteamEnergyRecipeHandler(tank, Math.pow(4, 100 * CONVERSION_RATE)));
+                            .add(new SteamEnergyRecipeHandler(tank, CONVERSION_RATE));
                 }
             }
         }
@@ -162,7 +162,7 @@ public class GeneralPurposeSteamEngineMultiple extends WorkableElectricMultibloc
     }
 
     public int getAdditionalThread() {
-        return Integer.MAX_VALUE;
+        return 4194304;
     }
 
     @Override
@@ -205,5 +205,10 @@ public class GeneralPurposeSteamEngineMultiple extends WorkableElectricMultibloc
     @Override
     public long getOverclockVoltage() {
         return Long.MAX_VALUE;
+    }
+
+    @Override
+    public double getConversionRate() {
+        return CONVERSION_RATE;
     }
 }

@@ -201,7 +201,7 @@ public class MultiBlockMachineA {
                     GTCEu.id("block/multiblock/steam_oven"))
             .register();
 
-    public static final MultiblockMachineDefinition ADVANCED_STEAM_INTEGRATED_ORE_PROCESSING_CENTER = GTLEXRegistration.REGISTRATE.multiblock("advanced_steam_integrated_ore_processing_center", (holder) -> new GeneralPurposeSteamEngineMultiple(holder, 100_000_000))
+    public static final MultiblockMachineDefinition ADVANCED_STEAM_INTEGRATED_ORE_PROCESSING_CENTER = GTLEXRegistration.REGISTRATE.multiblock("advanced_steam_integrated_ore_processing_center", (holder) -> new GeneralPurposeSteamEngineMultiple(holder, Integer.MAX_VALUE))
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTLRecipeTypes.INTEGRATED_ORE_PROCESSOR)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
@@ -241,7 +241,8 @@ public class MultiBlockMachineA {
                     .where("M", Predicates.blocks(GTBlocks.CASING_BRONZE_BRICKS.get()))
                     .where("N", Predicates.blocks(GTBlocks.CASING_STEEL_PIPE.get()))
                     .where("O", Predicates.blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
-                            .or(Predicates.abilities(PartAbility.STEAM).setMinGlobalLimited(1).setMaxGlobalLimited(9)))
+                            .or(Predicates.abilities(PartAbility.STEAM).setMinGlobalLimited(1))
+                            .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS)))
                     .where("P", Predicates.blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
                             .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setMaxGlobalLimited(20))
                             .or(Predicates.abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(20)))
